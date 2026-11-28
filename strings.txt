@@ -12,7 +12,7 @@ PLUGIN_MUSICARTISTINFOMOSAICLY_DESC
 	CS	Čtěte recenze alb, biografie interpretů, podobné interprety, prohlížejte obrázky interpretů a mnoho dalšího.
 	DA	Læs albumanmeldelser, kunstnerbiografier, om lignende kunstnere, vis billeder af kunstner og meget mere.
 	DE	Liest Album-Rezensionen, Interpreten-Biographien, ähnliche Interpreten, zeigt Interpretenbilder und vieles mehr.
-	EN	Read album reviews, artist biographies, related artists, see artist pictures and much more.
+	EN	Read album reviews, artist biographies, related artists, see artist pictures and much more. Mosaicly generates missing artist portraits from album artwork. The original Music and Artist Information plugin takes precedence when enabled. Configure Mosaicly under Advanced settings when active.
 	FR	Critiques d’albums, biographies d’artistes, photos d'artistes, artistes similaires et bien plus encore.
 	HU	Olvasson albumkritikákat, előadói életrajzokat, kapcsolódó művészeket, tekintse meg az előadók képeit és még sok mást.
 	NL	Album recensies, artiest biografieën, gerelateerde artiesten, foto's van artiesten en nog veel meer.
