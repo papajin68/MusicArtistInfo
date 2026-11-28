@@ -14,9 +14,10 @@ The information presented by this plugin are sourced from:
 
 This development fork adds **Mosaicly (album artwork)** to the Artist portrait
 source setting. It is an experimental local deployment, not an upstream release.
-Version 1.30.1.1 identifies this fork's first MVP package; it retains the
-MusicArtistInfo plugin identity and must not be installed alongside another
-copy of MusicArtistInfo. Mosaicly generation has been tested on Linux with
+Versions 1.30.1.2 and later use the independent `MusicArtistInfoMosaicly`
+plugin identity. The earlier 1.30.1.1 package shared the upstream identity
+and must not be installed alongside another copy of MusicArtistInfo.
+Mosaicly generation has been tested on Linux with
 Lyrion 9.1.1, EV, GNU timeout/prlimit and cgroup v2. Other platforms and versions
 are not validated for generation.
 
@@ -40,8 +41,41 @@ files or unresolved worker/publication reservations. Candidate traversal is
 deliberately paced; large libraries may take time even before the first worker
 starts. Resource admission is a conservative heuristic, not an OOM guarantee.
 
-For local installation use a versioned ZIP with install.xml at its root and
-a repository XML entry naming MusicArtistInfo with the ZIP SHA-1. Verify a
-separate SHA-256 checksum and pin the source revision. Preserve the previous
-plugin and preferences for rollback, avoid duplicate copies, and control
-automatic plugin updates to avoid replacement by an upstream version.
+## Installation, coexistence and switching
+
+For local installation use a versioned ZIP with `install.xml` at its root
+and a repository XML entry naming `MusicArtistInfoMosaicly` with the ZIP
+SHA-1. Verify a separate SHA-256 checksum and pin the source revision.
+Back up the library and preferences. The fork has its own preference
+namespace; original preferences are not automatically copied.
+
+The original MusicArtistInfo takes precedence whenever installed and enabled.
+The fork can remain installed but its operational server and scanner modules
+are inactive. If the original is absent or installed but disabled, the fork
+can activate on restart. Lyrion may still list the inactive fork as enabled
+in Manage Plugins. Configure an active fork under **Settings > Advanced >
+Music and Artist Information (Mosaicly)**. The Manage Plugins settings
+shortcut is omitted to avoid a broken link while the fork is inactive.
+
+For repository-managed installations, deselecting a plugin in Manage Plugins
+uninstalls it on restart; it does not simply disable it. To use Mosaicly,
+install the fork, remove the original through Manage Plugins and restart.
+To return to the original, reinstall it and restart; the fork will yield
+precedence automatically. Apply each change once and complete the requested
+restart before making further plugin changes. Refresh the browser after
+restart; the pre-restart display can be misleading. A pending install may
+not appear in either list until restart.
+
+Switch only when library scanning and Mosaicly generation are idle and
+there is no unresolved worker or publication reservation. An idle scanner
+alone is not proof that Mosaicly generation has finished. If ownership or
+publication state is uncertain, stop and investigate rather than switching.
+Do not remove reservation files to force a switch. No crash-safe automatic
+handover to the original is claimed. Controlled switching has been validated
+on Linux Lyrion 9.1.1; other environments are not yet validated.
+
+Existing portrait associations and generated files are retained by the
+validated switch. Neither installation nor switching automatically initiates
+a scan or replaces existing portraits. Select the desired source in the
+active fork's settings before requesting a supported scan. Keep backups and
+control automatic updates during local development.
